@@ -10,6 +10,8 @@
 using namespace std;
 
 int main() {
+    while(true)
+    {
     if(isOnline== 0)
     {
         cout<<"Device Offline! Connect To Internet First."<<endl;
@@ -26,9 +28,11 @@ int main() {
 
     cout << "You said: " << command << endl;
     speak("You said " + command);
+    if (command == "exit" || command == "stop") break;
     string response = ask(command);
     cout<<response<<endl;
     speak(response);
-    return main();
+    }
+    return 0;
 }
 

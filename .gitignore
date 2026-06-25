@@ -8,6 +8,7 @@
 *.so
 *.dylib
 *.dll
+*.hpp
 
 # Fortran module files
 *.mod
