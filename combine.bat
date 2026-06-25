@@ -1,0 +1,1 @@
+"D:/msys64/mingw64/bin/g++.exe" Main.cpp ai2.cpp voicetotext.cpp internet-check.cpp speak_output.cpp -o Main.exe -ID:/msys64/mingw64/include -LD:/msys64/mingw64/lib -lcurl -lwininet -lws2_32 -lcrypt32 -lssl -lcrypto -lz

@@ -1,0 +1,1 @@
+"D:/msys64/mingw64/bin/g++.exe" ai2.cpp -o ai2.exe -ID:/msys64/mingw64/include -LD:/msys64/mingw64/lib -lcurl -lws2_32 -lcrypt32 -lssl -lcrypto -lz

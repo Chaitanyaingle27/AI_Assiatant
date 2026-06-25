@@ -1,0 +1,42 @@
+    // Use the correct device name from ffmpeg -list_devices output
+system("ffmpeg -y -f dshow -i audio=\"Internal Microphone (Conexant ISST Audio)\" -ac 1 -ar 16000 -t 5 output.wav");
+    // Run whisper.cpp (adjust path and parameters as needed)
+    system("whisper-cli.exe -m whisper.cpp/models/ggml-base.en.bin output.wav -otxt -of output"); 
+    ifstream infile("output.txt");
+    string result, line;
+    while (getline(infile, line)) {
+        result += line + " ";
+    }
+    infile.close();
+
+    // Remove trailing space
+    if (!result.empty() && result[result.size() - 1] == ' ')
+        result.pop_back();
+
+    return result;
+         const char* recCmd ="ffmpeg -hide_banner -loglevel error -y -f dshow -i audio=\"Internal Microphone (Conexant ISST Audio)\" -ac 1 -ar 16000 -af \"dynaudnorm=f=150:g=5:m=15, silenceremove=start_periods=1: start_duration=0.25:start_threshold=-35dB:stop_periods=1: stop_duration=0.8:stop_threshold=-35dB\"  -t 15 output.wav";
+
+
+
+ try {
+        auto j = json::parse(readBuffer);
+        if (j.contains("choices") && j["choices"].is_array() && !j["choices"].empty()) {
+        auto& msg = j["choices"]["message"];
+        if (msg.contains("content")) {
+        std::string content = msg["content"].getstd::string();
+        std::cout << "Answer:\n" << content << std::endl;
+        } else {
+        std::cout << "Full JSON (no message.content found):\n" << j.dump(2) << std::endl;
+        }
+        } 
+        else {
+        std::cout << "Full JSON (no choices array):\n" << j.dump(2) << std::endl;
+        }
+        } 
+        catch (const std::exception& e) {
+        std::cerr << "Failed to parse JSON: " << e.what() << "\nRaw response:\n" << readBuffer << std::endl;
+        }
+
+
+
+        d:\msys64\mingw64.exe
